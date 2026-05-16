@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Caesar Cipher Project</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            max-width: 600px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px #ccc;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input, textarea, button {
+            width: 100%;
+            margin-top: 8px;
+            margin-bottom: 15px;
+            padding: 10px;
+            font-size: 16px;
+        }
+
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 6px;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .result {
+            background: #eee;
+            padding: 10px;
+            border-radius: 6px;
+            min-height: 30px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Caesar Cipher</h1>
+
+    <label>Enter Key 1-25:</label>
+    <input type="number" id="key" min="1" max="25" placeholder="Example: 3">
+
+    <label>Enter Plaintext Message:</label>
+    <textarea id="plaintext" rows="4" placeholder="Enter your message here"></textarea>
+
+    <button onclick="encryptMessage()">Encrypt</button>
+
+    <label>Ciphertext:</label>
+    <div id="ciphertext" class="result"></div>
+
+    <button onclick="decryptMessage()">Decrypt</button>
+
+    <label>Decrypted Plaintext:</label>
+    <div id="decrypted" class="result"></div>
+</div>
+
+<script>
+    function caesarCipher(text, key) {
+        let result = "";
+
+        for (let i = 0; i < text.length; i++) {
+            let char = text[i];
+            let code = text.charCodeAt(i);
+
+            if (code >= 65 && code <= 90) {
+                result += String.fromCharCode(((code - 65 + key) % 26) + 65);
+            }
+            else if (code >= 97 && code <= 122) {
+                result += String.fromCharCode(((code - 97 + key) % 26) + 97);
+            }
+            else {
+                result += char;
+            }
+        }
+
+        return result;
+    }
+
+    function encryptMessage() {
+        let key = parseInt(document.getElementById("key").value);
+        let plaintext = document.getElementById("plaintext").value;
+
+        if (isNaN(key) || key < 1 || key > 25) {
+            alert("Please enter a key between 1 and 25");
+            return;
+        }
+
+        let ciphertext = caesarCipher(plaintext, key);
+        document.getElementById("ciphertext").innerText = ciphertext;
+    }
+
+    function decryptMessage() {
+        let key = parseInt(document.getElementById("key").value);
+        let ciphertext = document.getElementById("ciphertext").innerText;
+
+        if (ciphertext === "") {
+            alert("Please encrypt a message first");
+            return;
+        }
+
+        let decrypted = caesarCipher(ciphertext, 26 - key);
+        document.getElementById("decrypted").innerText = decrypted;
+    }
+</script>
+
+</body>
+</html>
